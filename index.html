@@ -1,0 +1,983 @@
+<title>和暦西暦対照表</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-2: #fafafa;
+    --ink: #111111;
+    --ink-soft: #6e6e6e;
+    --line: #dcdcdc;
+    --accent: #a8172f;
+
+    --serif: "Hiragino Mincho ProN", "YuMincho", "Yu Mincho", "Noto Serif JP", serif;
+    --sans: "Hiragino Sans", "Yu Gothic Medium", "Yu Gothic", "Noto Sans JP", "Meiryo", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d0d0d; --bg-2: #161616;
+      --ink: #f4f4f2; --ink-soft: #9a9a9a; --line: #333333;
+      --accent: #e2495e;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d0d0d; --bg-2: #161616;
+    --ink: #f4f4f2; --ink-soft: #9a9a9a; --line: #333333;
+    --accent: #e2495e;
+  }
+  :root[data-theme="light"] {
+    --bg: #ffffff; --bg-2: #fafafa;
+    --ink: #111111; --ink-soft: #6e6e6e; --line: #dcdcdc;
+    --accent: #a8172f;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 24px 100px;
+  }
+
+  .kicker {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
+  header.masthead {
+    padding: 60px 0 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0 2px 24px;
+  }
+  .lockup {
+    text-align: center;
+    padding-bottom: 30px;
+  }
+  .lockup h1 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(46px, 9vw, 84px);
+    letter-spacing: 0.03em;
+    margin: 0;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+  .sub-lockup {
+    font-family: var(--sans);
+    letter-spacing: 0.32em;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 12px 0 0;
+    font-weight: 600;
+  }
+
+  nav.era-nav {
+    display: flex;
+    justify-content: center;
+    gap: clamp(14px, 3vw, 34px);
+    flex-wrap: wrap;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 50px;
+  }
+  .era-nav button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--ink-soft);
+    padding: 6px 2px;
+    position: relative;
+  }
+  .era-nav button:hover { color: var(--ink); }
+  .era-nav button.is-active { color: var(--ink); }
+  .era-nav button.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 2px;
+    background: var(--ink);
+  }
+  .era-nav button:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+
+  figure.era-figure {
+    margin: 0 0 30px;
+  }
+  .figure-frame {
+    border: 1px solid var(--line);
+    background: var(--bg-2);
+    height: clamp(120px, 19vw, 230px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .figure-frame svg {
+    width: 62%;
+    height: 62%;
+    color: var(--ink);
+    opacity: 0.9;
+  }
+  figcaption {
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  figcaption .cap-jp { color: var(--ink); font-weight: 600; letter-spacing: 0.04em; text-transform: none; }
+
+  section.bar-section { margin-bottom: 64px; }
+
+  .section-bar {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 13px 0;
+    margin-bottom: 22px;
+  }
+  .section-bar span {
+    font-family: var(--sans);
+    font-size: 13px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .lede {
+    color: var(--ink-soft);
+    font-size: 14px;
+    max-width: 52em;
+    margin: 0 0 30px;
+  }
+
+  .spread {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  @media (max-width: 640px) {
+    .spread { grid-template-columns: 1fr; gap: 34px; }
+    .spread .col:first-child { border-right: none !important; padding-right: 0 !important; border-bottom: 1px solid var(--line); padding-bottom: 30px; }
+  }
+  .spread .col:first-child {
+    border-right: 1px solid var(--line);
+    padding-right: 48px;
+  }
+  .col { display: flex; flex-direction: column; }
+
+  .field-label { margin-bottom: 14px; }
+
+  input[type="number"] {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    font-family: var(--serif);
+    font-size: 28px;
+    padding: 8px 2px 10px;
+    color: var(--ink);
+    border-radius: 0;
+  }
+  input[type="number"]::placeholder { color: var(--ink-soft); opacity: 0.5; }
+  input[type="number"]:focus, select:focus {
+    outline: none;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  select {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    font-family: var(--sans);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 2px 10px;
+    color: var(--ink);
+    border-radius: 0;
+  }
+
+  .era-year-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .result-block { margin-top: 24px; min-height: 66px; }
+  .result-figure {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .result-figure .cap {
+    display: block;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 600;
+    margin-top: 8px;
+  }
+  .result-figure.is-empty, .result-figure.is-error {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+  }
+  .result-figure.is-error { color: var(--accent); }
+
+  .era-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .era-panel-head .name {
+    font-family: var(--serif);
+    font-size: 23px;
+    font-weight: 700;
+  }
+  .era-panel-head .range {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .year-list {
+    column-count: 1;
+    column-gap: 44px;
+  }
+  @media (min-width: 620px) { .year-list { column-count: 2; } }
+  @media (min-width: 900px) { .year-list { column-count: 3; } }
+
+  .year-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    break-inside: avoid;
+  }
+  .year-row .wareki {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .year-row .seireki {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .year-row.is-current .wareki { color: var(--accent); }
+  .year-row.is-current .now-tag {
+    margin-left: 7px;
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 1px 5px 0;
+    text-transform: uppercase;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+
+  footer {
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 11.5px;
+    line-height: 1.9;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+
+<div class="page">
+  <header class="masthead">
+    <div class="meta-row">
+      <span class="kicker">Era ⇄ Year</span>
+      <span class="kicker" id="todayTag">—</span>
+    </div>
+    <div class="lockup">
+      <h1>和暦</h1>
+      <p class="sub-lockup">Seireki Calendar Index</p>
+    </div>
+  </header>
+
+  <nav class="era-nav" id="eraNav" role="tablist"></nav>
+
+  <figure class="era-figure">
+    <div class="figure-frame" id="figureFrame"></div>
+    <figcaption>
+      <span class="cap-jp" id="figureCaptionJp"></span>
+      <span id="figureCaptionEn"></span>
+    </figcaption>
+  </figure>
+
+  <div class="page-body">
+    <section class="bar-section" id="converter-section">
+      <div class="section-bar"><span>Converter</span></div>
+      <p class="lede">数字を入力すると、その場で和暦と西暦を変換します。改元のあった年は旧元号・新元号の両方を表示します。</p>
+      <div class="spread">
+        <div class="col">
+          <span class="kicker field-label">Convert — 西暦 → 和暦</span>
+          <input type="number" id="seirekiInput" inputmode="numeric" placeholder="2026" />
+          <div class="result-block">
+            <div class="result-figure is-empty" id="seirekiResult">年を入力してください</div>
+          </div>
+        </div>
+        <div class="col">
+          <span class="kicker field-label">Convert — 和暦 → 西暦</span>
+          <div class="era-year-row">
+            <select id="eraSelect"></select>
+            <input type="number" id="warekiInput" inputmode="numeric" min="1" placeholder="年" />
+          </div>
+          <div class="result-block">
+            <div class="result-figure is-empty" id="warekiResult">元号と年を入力してください</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bar-section" id="index-section">
+      <div class="section-bar"><span>Timeline Index</span></div>
+      <p class="lede">元号を選んで年表を切り替えられます。改元をまたぐ年は両方の元号を掲載しています。</p>
+      <div class="era-panel-head" id="eraPanelHead"></div>
+      <div class="year-list" id="eraList"></div>
+    </section>
+  </div>
+
+  <footer>
+    元号の起点は改元当日の月日に関わらず年単位で対照しています。実際の改元日 — 明治45/大正元年: 1912.07.30 ／ 大正15/昭和元年: 1926.12.25 ／ 昭和64/平成元年: 1989.01.08 ／ 平成31/令和元年: 2019.05.01
+  </footer>
+</div>
+
+<script>
+(function () {
+  var CURRENT_YEAR = new Date().getFullYear();
+
+  var ERAS = [
+    { key: "meiji", name: "明治", start: 1868, end: 1912 },
+    { key: "taisho", name: "大正", start: 1912, end: 1926 },
+    { key: "showa", name: "昭和", start: 1926, end: 1989 },
+    { key: "heisei", name: "平成", start: 1989, end: 2019 },
+    { key: "reiwa", name: "令和", start: 2019, end: CURRENT_YEAR + 10 }
+  ];
+
+  var activeEraKey = "reiwa";
+
+  function svg(inner) {
+    return '<svg viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' + inner + "</svg>";
+  }
+
+  function flowerSvg(cx, cy, scale) {
+    var petal = '<ellipse cx="0" cy="-9" rx="5" ry="8"/>';
+    var g = '<g transform="translate(' + cx + "," + cy + ") scale(" + scale + ')">';
+    [0, 72, 144, 216, 288].forEach(function (deg) {
+      g += '<g transform="rotate(' + deg + ')">' + petal + "</g>";
+    });
+    g += '<circle cx="0" cy="0" r="2.2" fill="currentColor" stroke="none"/></g>';
+    return g;
+  }
+
+  var ERA_IMAGES = {
+    meiji: [
+      svg(
+        '<rect x="55" y="45" width="90" height="55"/>' +
+        '<polyline points="50,45 100,18 150,45"/>' +
+        '<line x1="100" y1="18" x2="100" y2="8"/><circle cx="100" cy="5" r="3.5"/>' +
+        '<path d="M85,100 V72 a15,15 0 0,1 30,0 V100"/>' +
+        '<line x1="55" y1="100" x2="145" y2="100"/>' +
+        '<line x1="30" y1="100" x2="30" y2="55"/><circle cx="30" cy="47" r="7"/>'
+      ),
+      svg(
+        '<rect x="40" y="55" width="90" height="30" rx="14"/>' +
+        '<rect x="128" y="35" width="30" height="35"/>' +
+        '<rect x="55" y="33" width="10" height="20"/>' +
+        '<circle cx="58" cy="24" r="5"/><circle cx="50" cy="15" r="4"/>' +
+        '<circle cx="58" cy="95" r="10"/><circle cx="88" cy="95" r="10"/><circle cx="118" cy="95" r="10"/>' +
+        '<line x1="18" y1="105" x2="182" y2="105"/>'
+      ),
+      svg(
+        '<line x1="100" y1="15" x2="100" y2="105"/>' +
+        '<line x1="68" y1="32" x2="132" y2="32"/>' +
+        '<line x1="73" y1="48" x2="127" y2="48"/>' +
+        '<circle cx="68" cy="32" r="2.6" fill="currentColor" stroke="none"/><circle cx="132" cy="32" r="2.6" fill="currentColor" stroke="none"/>' +
+        '<circle cx="73" cy="48" r="2.6" fill="currentColor" stroke="none"/><circle cx="127" cy="48" r="2.6" fill="currentColor" stroke="none"/>' +
+        '<path d="M68,32 Q35,42 12,58"/><path d="M132,32 Q165,42 188,58"/>' +
+        '<line x1="60" y1="105" x2="140" y2="105"/>'
+      ),
+      svg(
+        '<circle cx="88" cy="80" r="24"/>' +
+        '<line x1="88" y1="80" x2="112" y2="80"/><line x1="88" y1="80" x2="100" y2="101"/>' +
+        '<line x1="88" y1="80" x2="76" y2="101"/><line x1="88" y1="80" x2="64" y2="80"/>' +
+        '<line x1="88" y1="80" x2="76" y2="59"/><line x1="88" y1="80" x2="100" y2="59"/>' +
+        '<rect x="70" y="40" width="60" height="30" rx="4"/>' +
+        '<path d="M70,40 Q100,25 130,40"/>' +
+        '<line x1="70" y1="65" x2="15" y2="90"/><line x1="15" y1="90" x2="8" y2="82"/>'
+      ),
+      svg(
+        '<line x1="100" y1="45" x2="100" y2="105"/>' +
+        '<line x1="82" y1="105" x2="118" y2="105"/>' +
+        '<rect x="82" y="15" width="36" height="30" rx="4"/>' +
+        '<circle cx="100" cy="8" r="3.5"/>' +
+        '<line x1="70" y1="25" x2="80" y2="28"/><line x1="130" y1="25" x2="120" y2="28"/>' +
+        '<line x1="70" y1="38" x2="80" y2="35"/><line x1="130" y1="38" x2="120" y2="35"/>'
+      ),
+      svg(
+        '<line x1="60" y1="15" x2="60" y2="105"/>' +
+        '<rect x="60" y="20" width="80" height="45"/>' +
+        '<circle cx="100" cy="42" r="14"/>' +
+        '<line x1="45" y1="105" x2="75" y2="105"/>'
+      ),
+      svg(
+        '<circle cx="100" cy="65" r="35"/><circle cx="100" cy="65" r="27"/>' +
+        '<line x1="100" y1="65" x2="100" y2="45"/><line x1="100" y1="65" x2="115" y2="72"/>' +
+        '<rect x="94" y="26" width="12" height="10" rx="2"/>' +
+        '<path d="M100,26 Q80,15 60,20"/><circle cx="58" cy="20" r="4"/>'
+      ),
+      svg(
+        '<path d="M30,90 Q65,75 100,90 L100,45 Q65,30 30,45 Z"/>' +
+        '<path d="M100,90 Q135,75 170,90 L170,45 Q135,30 100,45 Z"/>' +
+        '<line x1="100" y1="45" x2="100" y2="90"/>' +
+        '<line x1="45" y1="55" x2="80" y2="50"/><line x1="45" y1="65" x2="80" y2="60"/>' +
+        '<path d="M150,20 L110,75"/><path d="M150,20 q10,5 5,15 q-5,10 -15,5 Z"/>'
+      ),
+      svg(
+        '<path d="M30,85 Q100,105 170,85 L160,70 L40,70 Z"/>' +
+        '<line x1="40" y1="70" x2="160" y2="70"/>' +
+        '<rect x="90" y="35" width="14" height="35"/>' +
+        '<circle cx="100" cy="25" r="5"/><circle cx="112" cy="15" r="4"/>' +
+        '<line x1="130" y1="70" x2="130" y2="35"/><line x1="130" y1="40" x2="150" y2="45"/>' +
+        '<line x1="15" y1="95" x2="185" y2="95"/>'
+      ),
+      svg(
+        '<circle cx="90" cy="60" r="38"/>' +
+        '<line x1="90" y1="60" x2="128" y2="60"/><line x1="90" y1="60" x2="109" y2="92.9"/>' +
+        '<line x1="90" y1="60" x2="71" y2="92.9"/><line x1="90" y1="60" x2="52" y2="60"/>' +
+        '<line x1="90" y1="60" x2="71" y2="27.1"/><line x1="90" y1="60" x2="109" y2="27.1"/>' +
+        '<line x1="90" y1="98" x2="90" y2="110"/><line x1="70" y1="110" x2="110" y2="110"/>' +
+        '<circle cx="155" cy="60" r="10"/><path d="M126,45 Q145,40 155,50"/>'
+      )
+    ],
+    taisho: [
+      svg(
+        '<ellipse cx="100" cy="64" rx="27" ry="33"/>' +
+        '<path d="M72,48 q28,-24 56,0"/>' +
+        '<rect x="85" y="8" width="30" height="14" rx="2"/>' +
+        '<circle cx="88" cy="66" r="8"/><circle cx="112" cy="66" r="8"/>' +
+        '<line x1="96" y1="66" x2="104" y2="66"/>' +
+        '<path d="M89,82 q11,7 22,0"/>'
+      ),
+      svg(
+        '<path d="M35,45 Q15,60 25,85 Q32,98 55,92 L95,60 Q80,45 55,42 Q42,40 35,45 Z"/>' +
+        '<rect x="95" y="70" width="60" height="22" rx="3"/>' +
+        '<ellipse cx="125" cy="66" rx="22" ry="6"/>' +
+        '<line x1="122" y1="63" x2="142" y2="50"/>' +
+        '<line x1="105" y1="92" x2="105" y2="100"/><line x1="145" y1="92" x2="145" y2="100"/>'
+      ),
+      svg(
+        '<rect x="65" y="60" width="60" height="38" rx="5"/>' +
+        '<path d="M125,68 q16,0 16,15 q0,15 -16,15"/>' +
+        '<ellipse cx="95" cy="101" rx="48" ry="7"/>' +
+        '<path d="M80,52 q6,-10 0,-20"/><path d="M100,52 q6,-10 0,-20"/>'
+      ),
+      svg(
+        '<path d="M45,58 A55,55 0 0,1 155,58"/>' +
+        '<line x1="100" y1="3" x2="45" y2="58"/><line x1="100" y1="3" x2="72" y2="22"/>' +
+        '<line x1="100" y1="3" x2="128" y2="22"/><line x1="100" y1="3" x2="155" y2="58"/>' +
+        '<line x1="100" y1="3" x2="100" y2="95"/><path d="M100,95 q-12,0 -12,12"/>'
+      ),
+      svg(
+        '<rect x="35" y="45" width="130" height="45" rx="8"/>' +
+        '<rect x="50" y="55" width="25" height="18" rx="2"/><rect x="88" y="55" width="25" height="18" rx="2"/><rect x="126" y="55" width="25" height="18" rx="2"/>' +
+        '<circle cx="60" cy="95" r="8"/><circle cx="140" cy="95" r="8"/>' +
+        '<line x1="20" y1="18" x2="180" y2="18"/>' +
+        '<path d="M85,45 L95,28 L120,28 L130,18"/>'
+      ),
+      svg(
+        '<circle cx="55" cy="90" r="22"/><circle cx="145" cy="90" r="22"/>' +
+        '<path d="M55,90 L100,45 L145,90 M100,45 L80,90 M100,45 L120,60 L145,90"/>' +
+        '<line x1="120" y1="60" x2="130" y2="45"/>' +
+        '<line x1="80" y1="90" x2="75" y2="55"/><line x1="68" y1="52" x2="82" y2="52"/>'
+      ),
+      svg(
+        '<circle cx="100" cy="60" r="35"/><circle cx="100" cy="60" r="8"/>' +
+        '<circle cx="122" cy="60" r="3"/><circle cx="111" cy="79" r="3"/><circle cx="89" cy="79" r="3"/>' +
+        '<circle cx="78" cy="60" r="3"/><circle cx="89" cy="41" r="3"/><circle cx="111" cy="41" r="3"/>' +
+        '<path d="M65,85 Q40,100 20,95"/>'
+      ),
+      svg(
+        '<rect x="55" y="55" width="90" height="45" rx="6"/>' +
+        '<circle cx="80" cy="77" r="12"/>' +
+        '<circle cx="115" cy="70" r="2.5" fill="currentColor" stroke="none"/><circle cx="125" cy="70" r="2.5" fill="currentColor" stroke="none"/><circle cx="120" cy="80" r="2.5" fill="currentColor" stroke="none"/>' +
+        '<line x1="130" y1="55" x2="145" y2="15"/>' +
+        '<line x1="65" y1="100" x2="60" y2="108"/><line x1="135" y1="100" x2="140" y2="108"/>'
+      ),
+      svg(
+        '<circle cx="70" cy="55" r="18"/>' +
+        '<path d="M58,45 Q70,55 58,65"/><path d="M82,45 Q70,55 82,65"/>' +
+        '<path d="M95,98 L108,90 L155,28 L148,22 Z"/>'
+      ),
+      svg(
+        '<path d="M40,95 L150,25 L160,32 L52,102 Z"/>' +
+        '<line x1="40" y1="95" x2="30" y2="103"/>' +
+        '<line x1="130" y1="35" x2="140" y2="42"/>' +
+        '<circle cx="27" cy="106" r="2" fill="currentColor" stroke="none"/>'
+      )
+    ],
+    showa: [
+      svg(
+        '<line x1="60" y1="107" x2="100" y2="14"/><line x1="140" y1="107" x2="100" y2="14"/>' +
+        '<line x1="73" y1="107" x2="100" y2="36"/><line x1="127" y1="107" x2="100" y2="36"/>' +
+        '<line x1="79" y1="72" x2="121" y2="72"/><line x1="89" y1="46" x2="111" y2="46"/>' +
+        '<line x1="100" y1="14" x2="100" y2="4"/>' +
+        '<line x1="30" y1="107" x2="170" y2="107"/>' +
+        '<line x1="18" y1="52" x2="34" y2="58"/><line x1="18" y1="80" x2="35" y2="78"/>' +
+        '<line x1="182" y1="52" x2="166" y2="58"/><line x1="182" y1="80" x2="165" y2="78"/>'
+      ),
+      svg(
+        '<path d="M18,92 Q18,58 62,54 L148,54 Q178,54 178,78 L178,92 Z"/>' +
+        '<rect x="55" y="64" width="22" height="14" rx="2"/><rect x="85" y="64" width="22" height="14" rx="2"/>' +
+        '<rect x="115" y="64" width="22" height="14" rx="2"/><rect x="145" y="64" width="20" height="14" rx="2"/>' +
+        '<line x1="10" y1="92" x2="186" y2="92"/>' +
+        '<line x1="18" y1="92" x2="30" y2="70"/>'
+      ),
+      svg(
+        '<rect x="55" y="35" width="90" height="65" rx="4"/>' +
+        '<rect x="65" y="45" width="55" height="40" rx="2"/>' +
+        '<line x1="70" y1="100" x2="58" y2="112"/><line x1="130" y1="100" x2="142" y2="112"/>' +
+        '<line x1="100" y1="35" x2="85" y2="12"/><line x1="100" y1="35" x2="115" y2="12"/>' +
+        '<circle cx="132" cy="55" r="3" fill="currentColor" stroke="none"/><circle cx="132" cy="70" r="3" fill="currentColor" stroke="none"/>'
+      ),
+      svg(
+        '<rect x="55" y="58" width="90" height="38" rx="6"/>' +
+        '<circle cx="80" cy="77" r="19"/>' +
+        '<circle cx="93" cy="77" r="2.2" fill="currentColor" stroke="none"/><circle cx="86.5" cy="88.3" r="2.2" fill="currentColor" stroke="none"/>' +
+        '<circle cx="73.5" cy="88.3" r="2.2" fill="currentColor" stroke="none"/><circle cx="67" cy="77" r="2.2" fill="currentColor" stroke="none"/>' +
+        '<circle cx="73.5" cy="65.7" r="2.2" fill="currentColor" stroke="none"/><circle cx="86.5" cy="65.7" r="2.2" fill="currentColor" stroke="none"/>' +
+        '<path d="M60,52 Q100,32 140,52"/><circle cx="60" cy="52" r="7"/><circle cx="140" cy="52" r="7"/>'
+      ),
+      svg(
+        '<path d="M45,68 Q100,112 155,68 Z"/>' +
+        '<ellipse cx="100" cy="68" rx="55" ry="10"/>' +
+        '<path d="M85,55 q5,-10 0,-20"/><path d="M100,55 q5,-10 0,-20"/><path d="M115,55 q5,-10 0,-20"/>' +
+        '<line x1="70" y1="60" x2="130" y2="45"/><line x1="75" y1="65" x2="135" y2="50"/>'
+      ),
+      svg(
+        '<circle cx="100" cy="60" r="42"/><circle cx="100" cy="60" r="14"/>' +
+        '<circle cx="100" cy="60" r="3" fill="currentColor" stroke="none"/>' +
+        '<circle cx="100" cy="60" r="26"/><circle cx="100" cy="60" r="34"/>'
+      ),
+      svg(
+        '<path d="M55,55 Q55,40 100,40 Q145,40 145,55 L145,95 Q145,102 100,102 Q55,102 55,95 Z"/>' +
+        '<line x1="55" y1="55" x2="145" y2="55"/>' +
+        '<rect x="90" y="44" width="20" height="8" rx="3"/>' +
+        '<line x1="90" y1="30" x2="90" y2="40"/><line x1="110" y1="30" x2="110" y2="40"/>' +
+        '<path d="M145,90 Q165,90 165,105"/>'
+      ),
+      svg(
+        '<rect x="60" y="15" width="80" height="95" rx="6"/>' +
+        '<line x1="60" y1="50" x2="140" y2="50"/>' +
+        '<line x1="130" y1="25" x2="130" y2="40"/><line x1="130" y1="58" x2="130" y2="80"/>'
+      ),
+      svg(
+        '<rect x="35" y="40" width="130" height="55" rx="4"/>' +
+        '<circle cx="70" cy="67" r="14"/><circle cx="130" cy="67" r="14"/>' +
+        '<rect x="50" y="48" width="100" height="12"/>' +
+        '<line x1="60" y1="95" x2="60" y2="100"/><line x1="80" y1="95" x2="80" y2="100"/>' +
+        '<line x1="120" y1="95" x2="120" y2="100"/><line x1="140" y1="95" x2="140" y2="100"/>'
+      ),
+      svg(
+        '<rect x="55" y="20" width="90" height="85" rx="3"/>' +
+        '<line x1="55" y1="45" x2="145" y2="45"/>' +
+        '<path d="M75,55 h50 v25 h-30 l-8,10 v-10 h-12 z"/>'
+      )
+    ],
+    heisei: [
+      svg(
+        '<rect x="70" y="18" width="60" height="46" rx="8"/>' +
+        '<rect x="70" y="64" width="60" height="46" rx="8"/>' +
+        '<line x1="70" y1="64" x2="130" y2="64"/>' +
+        '<rect x="80" y="27" width="40" height="26" rx="3"/>' +
+        '<circle cx="85" cy="78" r="2.6" fill="currentColor" stroke="none"/>' +
+        '<circle cx="100" cy="78" r="2.6" fill="currentColor" stroke="none"/>' +
+        '<circle cx="115" cy="78" r="2.6" fill="currentColor" stroke="none"/>' +
+        '<circle cx="85" cy="92" r="2.6" fill="currentColor" stroke="none"/>' +
+        '<circle cx="100" cy="92" r="2.6" fill="currentColor" stroke="none"/>' +
+        '<circle cx="115" cy="92" r="2.6" fill="currentColor" stroke="none"/>' +
+        '<line x1="128" y1="16" x2="133" y2="4"/>'
+      ),
+      svg(
+        '<path d="M40,60 Q40,40 65,40 L135,40 Q160,40 160,60 L160,80 Q160,98 145,98 Q135,98 130,85 L70,85 Q65,98 55,98 Q40,98 40,80 Z"/>' +
+        '<line x1="65" y1="60" x2="65" y2="76"/><line x1="57" y1="68" x2="73" y2="68"/>' +
+        '<circle cx="135" cy="58" r="4"/><circle cx="145" cy="68" r="4"/><circle cx="135" cy="78" r="4"/><circle cx="125" cy="68" r="4"/>'
+      ),
+      svg(
+        '<circle cx="100" cy="60" r="42"/>' +
+        '<circle cx="100" cy="60" r="24"/>' +
+        '<circle cx="100" cy="60" r="9"/>' +
+        '<line x1="70" y1="35" x2="80" y2="42"/><line x1="62" y1="48" x2="72" y2="53"/>'
+      ),
+      svg(
+        '<rect x="55" y="18" width="90" height="88" rx="4"/>' +
+        '<rect x="65" y="18" width="36" height="22"/>' +
+        '<rect x="66" y="55" width="68" height="38"/>' +
+        '<circle cx="118" cy="29" r="3" fill="currentColor" stroke="none"/>'
+      ),
+      svg(
+        '<rect x="42" y="45" width="116" height="52" rx="8"/>' +
+        '<circle cx="100" cy="71" r="22"/><circle cx="100" cy="71" r="11"/>' +
+        '<rect x="55" y="33" width="22" height="14" rx="2"/>' +
+        '<circle cx="140" cy="58" r="4" fill="currentColor" stroke="none"/>'
+      ),
+      svg(
+        '<path d="M45,90 L155,90 L165,100 L35,100 Z"/>' +
+        '<rect x="60" y="30" width="80" height="55" rx="4"/>' +
+        '<rect x="68" y="38" width="64" height="40"/>'
+      ),
+      svg(
+        '<rect x="65" y="35" width="70" height="55" rx="8"/>' +
+        '<rect x="75" y="45" width="50" height="18" rx="2"/>' +
+        '<circle cx="85" cy="78" r="4"/><circle cx="100" cy="78" r="4"/><circle cx="115" cy="78" r="4"/>' +
+        '<rect x="95" y="25" width="10" height="12"/>'
+      ),
+      svg(
+        '<path d="M100,25 L150,95 L50,95 Z"/>' +
+        '<line x1="63" y1="70" x2="137" y2="70"/><line x1="63" y1="70" x2="63" y2="95"/><line x1="137" y1="70" x2="137" y2="95"/>'
+      ),
+      svg(
+        '<ellipse cx="100" cy="65" rx="38" ry="45"/>' +
+        '<rect x="80" y="45" width="40" height="28" rx="3"/>' +
+        '<circle cx="85" cy="88" r="4"/><circle cx="100" cy="90" r="4"/><circle cx="115" cy="88" r="4"/>' +
+        '<circle cx="100" cy="16" r="6"/>'
+      ),
+      svg(
+        '<text x="100" y="88" font-size="90" text-anchor="middle" font-family="Georgia, serif" fill="currentColor" stroke="none">@</text>'
+      )
+    ],
+    reiwa: [
+      svg(
+        '<path d="M15,102 Q80,84 118,52 Q152,32 185,14"/>' +
+        flowerSvg(74, 62, 1) +
+        flowerSvg(122, 38, 0.8) +
+        '<circle cx="155" cy="24" r="3.5" fill="currentColor" stroke="none"/>'
+      ),
+      svg(
+        '<rect x="75" y="12" width="50" height="96" rx="10"/>' +
+        '<circle cx="100" cy="22" r="2.4" fill="currentColor" stroke="none"/>' +
+        '<line x1="90" y1="98" x2="110" y2="98"/>'
+      ),
+      svg(
+        '<rect x="52" y="12" width="96" height="96"/>' +
+        '<rect x="58" y="18" width="20" height="20"/><rect x="63" y="23" width="10" height="10" fill="currentColor" stroke="none"/>' +
+        '<rect x="122" y="18" width="20" height="20"/><rect x="127" y="23" width="10" height="10" fill="currentColor" stroke="none"/>' +
+        '<rect x="58" y="82" width="20" height="20"/><rect x="63" y="87" width="10" height="10" fill="currentColor" stroke="none"/>' +
+        '<rect x="90" y="30" width="8" height="8" fill="currentColor" stroke="none"/><rect x="106" y="30" width="8" height="8" fill="currentColor" stroke="none"/>' +
+        '<rect x="98" y="46" width="8" height="8" fill="currentColor" stroke="none"/><rect x="114" y="46" width="8" height="8" fill="currentColor" stroke="none"/>' +
+        '<rect x="90" y="62" width="8" height="8" fill="currentColor" stroke="none"/><rect x="122" y="70" width="8" height="8" fill="currentColor" stroke="none"/>' +
+        '<rect x="100" y="86" width="8" height="8" fill="currentColor" stroke="none"/><rect x="118" y="90" width="8" height="8" fill="currentColor" stroke="none"/>'
+      ),
+      svg(
+        '<path d="M42,58 Q100,36 158,58 L158,86 Q100,108 42,86 Z"/>' +
+        '<line x1="50" y1="66" x2="150" y2="66"/><line x1="48" y1="76" x2="152" y2="76"/>' +
+        '<path d="M42,62 Q20,60 15,75"/><path d="M158,62 Q180,60 185,75"/>'
+      ),
+      svg(
+        '<circle cx="58" cy="48" r="18"/><circle cx="100" cy="48" r="18"/><circle cx="142" cy="48" r="18"/>' +
+        '<circle cx="79" cy="76" r="18"/><circle cx="121" cy="76" r="18"/>'
+      ),
+      svg(
+        '<rect x="45" y="45" width="80" height="52" rx="6"/>' +
+        '<rect x="55" y="55" width="16" height="12" rx="2"/>' +
+        '<path d="M140,50 q10,10 0,20"/><path d="M150,42 q20,20 0,40"/>'
+      ),
+      svg(
+        '<rect x="90" y="55" width="20" height="14" rx="3"/>' +
+        '<line x1="90" y1="60" x2="55" y2="40"/><line x1="110" y1="60" x2="145" y2="40"/>' +
+        '<line x1="90" y1="65" x2="55" y2="85"/><line x1="110" y1="65" x2="145" y2="85"/>' +
+        '<circle cx="55" cy="40" r="12"/><circle cx="145" cy="40" r="12"/><circle cx="55" cy="85" r="12"/><circle cx="145" cy="85" r="12"/>'
+      ),
+      svg(
+        '<path d="M45,90 L155,90 L165,100 L35,100 Z"/>' +
+        '<rect x="60" y="30" width="80" height="55" rx="4"/>' +
+        '<circle cx="100" cy="55" r="12"/><path d="M82,75 q18,-14 36,0"/>' +
+        '<circle cx="100" cy="34" r="2" fill="currentColor" stroke="none"/>'
+      ),
+      svg(
+        '<path d="M55,50 L145,50 L135,105 L65,105 Z"/>' +
+        '<path d="M75,50 q0,-20 25,-20 q25,0 25,20"/>' +
+        '<line x1="60" y1="65" x2="140" y2="65"/>'
+      ),
+      svg(
+        '<rect x="60" y="30" width="80" height="65" rx="16"/>' +
+        '<line x1="100" y1="30" x2="100" y2="15"/><circle cx="100" cy="10" r="4"/>' +
+        '<circle cx="82" cy="58" r="6" fill="currentColor" stroke="none"/><circle cx="118" cy="58" r="6" fill="currentColor" stroke="none"/>' +
+        '<line x1="82" y1="78" x2="118" y2="78"/>'
+      )
+    ]
+  };
+
+  var ERA_CAPTIONS = {
+    meiji: [
+      { jp: "鹿鳴館 — 西洋化の象徴", en: "Fig. 01 — Westernization" },
+      { jp: "蒸気機関車 — 鉄道の時代の幕開け", en: "Fig. 02 — The Railway Age" },
+      { jp: "電信柱 — 通信網の始まり", en: "Fig. 03 — The Telegraph" },
+      { jp: "人力車 — 街を走った新しい乗り物", en: "Fig. 04 — The Rickshaw" },
+      { jp: "ガス灯 — 夜の街を照らした灯り", en: "Fig. 05 — The Gas Lamp" },
+      { jp: "日の丸 — 近代国家の旗", en: "Fig. 06 — The Rising Sun Flag" },
+      { jp: "懐中時計 — 洋装とともに広まった時間感覚", en: "Fig. 07 — The Pocket Watch" },
+      { jp: "洋学 — 文明開化と学問の広がり", en: "Fig. 08 — Western Learning" },
+      { jp: "蒸気船 — 開かれた港と海運", en: "Fig. 09 — The Steamship" },
+      { jp: "製糸業 — 近代化を支えた輸出産業", en: "Fig. 10 — The Silk Industry" }
+    ],
+    taisho: [
+      { jp: "大正ロマン — モボ・モガの時代", en: "Fig. 01 — Taisho Romanticism" },
+      { jp: "蓄音機 — レコードが響いた時代", en: "Fig. 02 — The Gramophone" },
+      { jp: "カフェ文化 — モダン都市の憩い", en: "Fig. 03 — Café Culture" },
+      { jp: "洋傘 — 洋装モダンガールの装い", en: "Fig. 04 — The Parasol" },
+      { jp: "路面電車 — 広がる都市交通", en: "Fig. 05 — The Streetcar" },
+      { jp: "自転車 — 広まった新しい移動手段", en: "Fig. 06 — The Bicycle" },
+      { jp: "活動写真 — 映画館に集う人々", en: "Fig. 07 — The Movie Reel" },
+      { jp: "ラジオ — 放送の時代の始まり", en: "Fig. 08 — The Radio" },
+      { jp: "野球 — 学生たちに広がった熱狂", en: "Fig. 09 — Baseball Fever" },
+      { jp: "万年筆 — 大正デモクラシーの言葉", en: "Fig. 10 — The Fountain Pen" }
+    ],
+    showa: [
+      { jp: "東京タワー — 高度経済成長", en: "Fig. 01 — Postwar Growth" },
+      { jp: "新幹線 — 高速輸送の象徴", en: "Fig. 02 — The Bullet Train" },
+      { jp: "テレビ — お茶の間に広がった映像", en: "Fig. 03 — The Television" },
+      { jp: "黒電話 — 家庭に届いた声", en: "Fig. 04 — The Rotary Phone" },
+      { jp: "ラーメン — 庶民に愛された一杯", en: "Fig. 05 — A Bowl of Ramen" },
+      { jp: "レコード — 歌声が広がった時代", en: "Fig. 06 — The Vinyl Record" },
+      { jp: "電気釜 — 家庭に広がった三種の神器", en: "Fig. 07 — The Rice Cooker" },
+      { jp: "冷蔵庫 — 変わりゆく暮らしの風景", en: "Fig. 08 — The Refrigerator" },
+      { jp: "ビデオテープ — 家庭で楽しむ映像", en: "Fig. 09 — The VHS Tape" },
+      { jp: "漫画雑誌 — 子どもたちを魅了した物語", en: "Fig. 10 — The Manga Magazine" }
+    ],
+    heisei: [
+      { jp: "携帯電話 — ケータイ文化", en: "Fig. 01 — Mobile Culture" },
+      { jp: "ゲーム機 — 家庭に広がったゲーム文化", en: "Fig. 02 — The Game Console" },
+      { jp: "CD — 音楽メディアの主役", en: "Fig. 03 — The Compact Disc" },
+      { jp: "フロッピーディスク — パソコン普及の時代", en: "Fig. 04 — The Floppy Disk" },
+      { jp: "デジタルカメラ — 写真のデジタル化", en: "Fig. 05 — The Digital Camera" },
+      { jp: "ノートパソコン — 広がるパーソナルコンピュータ", en: "Fig. 06 — The Laptop" },
+      { jp: "ポケベル — ポケットの中の通信手段", en: "Fig. 07 — The Pager" },
+      { jp: "コンビニおにぎり — 24時間の暮らし", en: "Fig. 08 — The Convenience Store Onigiri" },
+      { jp: "たまごっち — 平成を席巻した育成ゲーム", en: "Fig. 09 — Tamagotchi" },
+      { jp: "@ — インターネットの夜明け", en: "Fig. 10 — The Dawn of the Internet" }
+    ],
+    reiwa: [
+      { jp: "梅花 — 万葉集に由来する元号", en: "Fig. 01 — Plum Blossoms" },
+      { jp: "スマートフォン — 手のひらの情報革命", en: "Fig. 02 — The Smartphone" },
+      { jp: "QRコード — キャッシュレス社会", en: "Fig. 03 — The QR Code" },
+      { jp: "マスク — 新しい日常の象徴", en: "Fig. 04 — The Face Mask" },
+      { jp: "東京2020 — 令和に開催された五輪", en: "Fig. 05 — Tokyo 2020 Olympics" },
+      { jp: "タッチ決済 — キャッシュレスの日常", en: "Fig. 06 — Contactless Payment" },
+      { jp: "ドローン — 空から広がる新しい視点", en: "Fig. 07 — The Drone" },
+      { jp: "オンライン会議 — 新しい働き方", en: "Fig. 08 — The Video Call" },
+      { jp: "エコバッグ — レジ袋有料化の時代", en: "Fig. 09 — The Eco Bag" },
+      { jp: "AI — 生成AIが変える日常", en: "Fig. 10 — The Rise of AI" }
+    ]
+  };
+
+  function renderEraFigure() {
+    var imgs = ERA_IMAGES[activeEraKey];
+    var caps = ERA_CAPTIONS[activeEraKey];
+    var idx = Math.floor(Math.random() * imgs.length);
+    document.getElementById("figureFrame").innerHTML = imgs[idx];
+    document.getElementById("figureCaptionJp").textContent = caps[idx].jp;
+    document.getElementById("figureCaptionEn").textContent = caps[idx].en;
+  }
+
+  function ageCaption(year) {
+    var age = CURRENT_YEAR - year;
+    if (age < 0) return "";
+    return '<span class="cap">' + age + "歳 — age this year</span>";
+  }
+
+  function eraYearLabel(n) {
+    return n === 1 ? "元年" : n + "年";
+  }
+
+  function seirekiToWareki(year) {
+    var matches = [];
+    ERAS.forEach(function (era) {
+      if (year >= era.start && year <= era.end) {
+        matches.push({ era: era, year: year - era.start + 1 });
+      }
+    });
+    return matches;
+  }
+
+  function renderSeireki() {
+    var input = document.getElementById("seirekiInput");
+    var out = document.getElementById("seirekiResult");
+    var raw = input.value.trim();
+    if (!raw) {
+      out.className = "result-figure is-empty";
+      out.textContent = "年を入力してください";
+      return;
+    }
+    var year = parseInt(raw, 10);
+    if (!Number.isFinite(year)) {
+      out.className = "result-figure is-error";
+      out.textContent = "半角数字で入力してください";
+      return;
+    }
+    var matches = seirekiToWareki(year);
+    if (!matches.length) {
+      out.className = "result-figure is-error";
+      out.textContent = "明治以降（1868年〜）の年を入力してください";
+      return;
+    }
+    out.className = "result-figure";
+    out.innerHTML =
+      matches.map(function (m) { return m.era.name + eraYearLabel(m.year); }).join(" / ") +
+      '<span class="cap">' + year + " — western year" + "</span>" +
+      ageCaption(year);
+  }
+
+  function populateEraSelect() {
+    var select = document.getElementById("eraSelect");
+    ERAS.slice().reverse().forEach(function (era) {
+      var opt = document.createElement("option");
+      opt.value = era.key;
+      opt.textContent = era.name;
+      select.appendChild(opt);
+    });
+  }
+
+  function renderWareki() {
+    var select = document.getElementById("eraSelect");
+    var input = document.getElementById("warekiInput");
+    var out = document.getElementById("warekiResult");
+    var era = ERAS.filter(function (e) { return e.key === select.value; })[0];
+    var raw = input.value.trim();
+    if (!raw) {
+      out.className = "result-figure is-empty";
+      out.textContent = "元号と年を入力してください";
+      return;
+    }
+    var n = parseInt(raw, 10);
+    var maxYear = era.end - era.start + 1;
+    if (!Number.isFinite(n) || n < 1 || n > maxYear) {
+      out.className = "result-figure is-error";
+      out.textContent = era.name + "は" + eraYearLabel(1) + "〜" + eraYearLabel(maxYear) + "です";
+      return;
+    }
+    var seireki = era.start + n - 1;
+    out.className = "result-figure";
+    out.innerHTML =
+      seireki + "年" +
+      '<span class="cap">' + era.name + eraYearLabel(n) + "</span>" +
+      ageCaption(seireki);
+  }
+
+  function renderEraNav() {
+    var nav = document.getElementById("eraNav");
+    nav.innerHTML = "";
+    ERAS.forEach(function (era) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = era.key === activeEraKey ? "is-active" : "";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", era.key === activeEraKey ? "true" : "false");
+      btn.textContent = era.name;
+      btn.addEventListener("click", function () {
+        activeEraKey = era.key;
+        renderEraNav();
+        renderEraList();
+        renderEraFigure();
+      });
+      nav.appendChild(btn);
+    });
+  }
+
+  function renderEraList() {
+    var head = document.getElementById("eraPanelHead");
+    var list = document.getElementById("eraList");
+    var era = ERAS.filter(function (e) { return e.key === activeEraKey; })[0];
+
+    head.innerHTML =
+      '<span class="name">' + era.name + "</span>" +
+      '<span class="range">' + era.start + " – " + (era.key === "reiwa" ? "現在" : era.end + "年") + "</span>";
+
+    list.innerHTML = "";
+    for (var y = era.start; y <= era.end; y++) {
+      var n = y - era.start + 1;
+      var row = document.createElement("div");
+      row.className = "year-row" + (y === CURRENT_YEAR ? " is-current" : "");
+      row.innerHTML =
+        '<span class="wareki">' + era.name + eraYearLabel(n) +
+        (y === CURRENT_YEAR ? '<span class="now-tag">Now</span>' : "") + "</span>" +
+        '<span class="seireki">' + y + "</span>";
+      list.appendChild(row);
+    }
+  }
+
+  function renderTodayTag() {
+    var now = new Date();
+    var m = seirekiToWareki(now.getFullYear());
+    var label = m.map(function (x) { return x.era.name + eraYearLabel(x.year); }).join(" / ");
+    document.getElementById("todayTag").textContent =
+      now.getFullYear() + "." + String(now.getMonth() + 1).padStart(2, "0") + "." + String(now.getDate()).padStart(2, "0") +
+      " — " + label;
+  }
+
+  document.getElementById("seirekiInput").addEventListener("input", renderSeireki);
+  document.getElementById("eraSelect").addEventListener("change", renderWareki);
+  document.getElementById("warekiInput").addEventListener("input", renderWareki);
+
+  populateEraSelect();
+  renderEraNav();
+  renderEraList();
+  renderEraFigure();
+  renderWareki();
+  renderTodayTag();
+})();
+</script>
