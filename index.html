@@ -1,4 +1,5 @@
 <title>和暦西暦対照表</title>
+<link rel="icon" href="img/favicon.ico" />
 <style>
   :root {
     --bg: #ffffff;
@@ -125,9 +126,8 @@
     margin: 0 0 30px;
   }
   .figure-frame {
-    border: 1px solid var(--line);
     background: var(--bg-2);
-    height: clamp(120px, 19vw, 230px);
+    height: clamp(90px, 14.25vw, 172px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -135,7 +135,7 @@
   }
   .figure-frame svg {
     width: 62%;
-    height: 62%;
+    height: 80%;
     color: var(--ink);
     opacity: 0.9;
   }
@@ -502,6 +502,76 @@
         '<line x1="90" y1="60" x2="71" y2="27.1"/><line x1="90" y1="60" x2="109" y2="27.1"/>' +
         '<line x1="90" y1="98" x2="90" y2="110"/><line x1="70" y1="110" x2="110" y2="110"/>' +
         '<circle cx="155" cy="60" r="10"/><path d="M126,45 Q145,40 155,50"/>'
+      ),
+      svg(
+        '<path d="M70,30 L100,20 L130,30 L145,45 L135,105 L100,95 L65,105 L55,45 Z"/>' +
+        '<line x1="100" y1="20" x2="90" y2="55"/><line x1="100" y1="20" x2="110" y2="55"/>' +
+        '<line x1="100" y1="55" x2="100" y2="95"/>' +
+        '<circle cx="100" cy="65" r="2" fill="currentColor" stroke="none"/><circle cx="100" cy="78" r="2" fill="currentColor" stroke="none"/>'
+      ),
+      svg(
+        '<line x1="40" y1="100" x2="150" y2="30"/>' +
+        '<ellipse cx="145" cy="33" rx="8" ry="4" transform="rotate(-30 145 33)"/>' +
+        '<line x1="150" y1="30" x2="170" y2="18"/>' +
+        '<line x1="45" y1="108" x2="140" y2="42"/>'
+      ),
+      svg(
+        '<g transform="translate(100,60)">' +
+        '<g transform="rotate(0)"><ellipse cx="0" cy="-28" rx="9" ry="16"/></g>' +
+        '<g transform="rotate(45)"><ellipse cx="0" cy="-28" rx="9" ry="16"/></g>' +
+        '<g transform="rotate(90)"><ellipse cx="0" cy="-28" rx="9" ry="16"/></g>' +
+        '<g transform="rotate(135)"><ellipse cx="0" cy="-28" rx="9" ry="16"/></g>' +
+        '<g transform="rotate(180)"><ellipse cx="0" cy="-28" rx="9" ry="16"/></g>' +
+        '<g transform="rotate(225)"><ellipse cx="0" cy="-28" rx="9" ry="16"/></g>' +
+        '<g transform="rotate(270)"><ellipse cx="0" cy="-28" rx="9" ry="16"/></g>' +
+        '<g transform="rotate(315)"><ellipse cx="0" cy="-28" rx="9" ry="16"/></g>' +
+        '<circle cx="0" cy="0" r="10"/>' +
+        "</g>"
+      ),
+      svg(
+        '<rect x="45" y="25" width="110" height="80" rx="2"/>' +
+        '<line x1="55" y1="42" x2="145" y2="42"/>' +
+        '<line x1="55" y1="55" x2="100" y2="55"/><line x1="55" y1="63" x2="100" y2="63"/><line x1="55" y1="71" x2="100" y2="71"/>' +
+        '<line x1="108" y1="55" x2="145" y2="55"/><line x1="108" y1="63" x2="145" y2="63"/><line x1="108" y1="71" x2="145" y2="71"/>' +
+        '<line x1="55" y1="85" x2="145" y2="85"/><line x1="55" y1="93" x2="145" y2="93"/>'
+      ),
+      svg(
+        '<polyline points="45,45 100,20 155,45"/>' +
+        '<line x1="45" y1="45" x2="155" y2="45"/>' +
+        '<line x1="60" y1="45" x2="60" y2="95"/><line x1="80" y1="45" x2="80" y2="95"/><line x1="120" y1="45" x2="120" y2="95"/><line x1="140" y1="45" x2="140" y2="95"/>' +
+        '<line x1="45" y1="95" x2="155" y2="95"/>' +
+        '<line x1="40" y1="102" x2="160" y2="102"/>'
+      ),
+      svg(
+        '<path d="M65,100 V55 a35,20 0 0,1 70,0 V100 Z"/>' +
+        '<rect x="88" y="42" width="24" height="6" rx="2"/>' +
+        '<line x1="55" y1="100" x2="145" y2="100"/>' +
+        '<line x1="70" y1="100" x2="70" y2="108"/><line x1="130" y1="100" x2="130" y2="108"/>'
+      ),
+      svg(
+        '<path d="M80,30 Q80,15 100,15 Q120,15 120,30 L128,70 H72 Z"/>' +
+        '<ellipse cx="100" cy="70" rx="28" ry="6"/>' +
+        '<line x1="100" y1="76" x2="100" y2="95"/><circle cx="100" cy="98" r="5"/>' +
+        '<circle cx="100" cy="10" r="5"/>'
+      ),
+      svg(
+        '<path d="M85,95 Q100,85 115,95 L120,100 H80 Z"/>' +
+        '<line x1="100" y1="90" x2="100" y2="50"/>' +
+        '<circle cx="100" cy="45" r="12"/>' +
+        '<path d="M115,55 Q140,55 140,75"/><circle cx="140" cy="78" r="8"/>' +
+        '<line x1="112" y1="50" x2="122" y2="50"/>'
+      ),
+      svg(
+        '<ellipse cx="100" cy="70" rx="30" ry="7"/>' +
+        '<rect x="80" y="25" width="40" height="45"/>' +
+        '<ellipse cx="100" cy="25" rx="20" ry="5"/>' +
+        '<line x1="145" y1="30" x2="145" y2="100"/><path d="M145,30 q10,0 10,10"/>'
+      ),
+      svg(
+        '<path d="M55,75 L120,35 L135,45 L70,85 Z"/>' +
+        '<circle cx="60" cy="78" r="6"/>' +
+        '<line x1="95" y1="70" x2="70" y2="105"/><line x1="95" y1="70" x2="95" y2="108"/><line x1="95" y1="70" x2="120" y2="105"/>' +
+        '<circle cx="95" cy="70" r="4"/>'
       )
     ],
     taisho: [
@@ -568,6 +638,63 @@
         '<line x1="40" y1="95" x2="30" y2="103"/>' +
         '<line x1="130" y1="35" x2="140" y2="42"/>' +
         '<circle cx="27" cy="106" r="2" fill="currentColor" stroke="none"/>'
+      ),
+      svg(
+        '<rect x="45" y="40" width="110" height="60"/>' +
+        '<path d="M40,40 L60,25 L140,25 L160,40 Z"/>' +
+        '<rect x="58" y="55" width="20" height="20"/><rect x="90" y="55" width="20" height="20"/><rect x="122" y="55" width="20" height="20"/>' +
+        '<rect x="90" y="80" width="20" height="20"/>'
+      ),
+      svg(
+        '<circle cx="100" cy="55" r="30"/>' +
+        '<path d="M88,50 L94,65 L100,45 L106,65 L112,50"/>' +
+        '<line x1="88" y1="85" x2="112" y2="85"/><line x1="90" y1="92" x2="110" y2="92"/><line x1="92" y1="99" x2="108" y2="99"/>'
+      ),
+      svg(
+        '<rect x="50" y="20" width="100" height="80"/>' +
+        '<line x1="50" y1="90" x2="90" y2="20"/><line x1="70" y1="100" x2="110" y2="20"/><line x1="90" y1="100" x2="130" y2="20"/><line x1="110" y1="100" x2="150" y2="20"/>'
+      ),
+      svg(
+        '<rect x="80" y="15" width="40" height="90"/>' +
+        '<line x1="80" y1="30" x2="120" y2="30"/><line x1="80" y1="45" x2="120" y2="45"/><line x1="80" y1="60" x2="120" y2="60"/><line x1="80" y1="75" x2="120" y2="75"/><line x1="80" y1="90" x2="120" y2="90"/>' +
+        '<path d="M80,15 Q100,0 120,15"/>' +
+        '<line x1="60" y1="105" x2="140" y2="105"/>'
+      ),
+      svg(
+        '<path d="M35,80 L45,55 L90,50 L120,50 L155,70 L155,85 L35,85 Z"/>' +
+        '<line x1="60" y1="55" x2="60" y2="70"/><line x1="95" y1="50" x2="95" y2="70"/>' +
+        '<circle cx="65" cy="90" r="12"/><circle cx="135" cy="90" r="12"/>'
+      ),
+      svg(
+        '<rect x="65" y="25" width="70" height="80" rx="4"/>' +
+        '<line x1="100" y1="25" x2="100" y2="105"/>' +
+        '<path d="M75,35 l6,-8 l6,8"/><path d="M75,95 l6,8 l6,-8"/>'
+      ),
+      svg(
+        '<rect x="40" y="85" width="120" height="10" rx="2"/>' +
+        '<path d="M60,85 V55 Q60,40 90,40 H120 Q135,40 135,55 V70"/>' +
+        '<line x1="120" y1="70" x2="120" y2="90"/>' +
+        '<circle cx="135" cy="55" r="9"/>' +
+        '<line x1="70" y1="40" x2="70" y2="25"/><circle cx="70" cy="20" r="6"/>'
+      ),
+      svg(
+        '<rect x="55" y="50" width="90" height="40" rx="3"/>' +
+        '<line x1="55" y1="70" x2="145" y2="70"/>' +
+        '<rect x="65" y="75" width="70" height="8"/>' +
+        '<line x1="150" y1="95" x2="165" y2="55"/><circle cx="166" cy="52" r="4" fill="currentColor" stroke="none"/>'
+      ),
+      svg(
+        '<rect x="45" y="35" width="110" height="55"/>' +
+        '<rect x="55" y="90" width="90" height="15"/>' +
+        '<line x1="65" y1="90" x2="65" y2="105"/><line x1="75" y1="90" x2="75" y2="105"/><line x1="85" y1="90" x2="85" y2="105"/><line x1="95" y1="90" x2="95" y2="105"/><line x1="105" y1="90" x2="105" y2="105"/><line x1="115" y1="90" x2="115" y2="105"/><line x1="125" y1="90" x2="125" y2="105"/><line x1="135" y1="90" x2="135" y2="105"/>' +
+        '<line x1="55" y1="35" x2="55" y2="20"/><line x1="145" y1="35" x2="145" y2="20"/><line x1="55" y1="20" x2="145" y2="20"/>'
+      ),
+      svg(
+        '<circle cx="100" cy="50" r="35"/>' +
+        '<circle cx="100" cy="50" r="20"/>' +
+        '<line x1="100" y1="50" x2="100" y2="20"/><line x1="100" y1="50" x2="125" y2="65"/><line x1="100" y1="50" x2="75" y2="65"/>' +
+        '<circle cx="100" cy="50" r="6"/>' +
+        '<line x1="100" y1="85" x2="100" y2="105"/><line x1="75" y1="105" x2="125" y2="105"/>'
       )
     ],
     showa: [
@@ -636,6 +763,65 @@
         '<rect x="55" y="20" width="90" height="85" rx="3"/>' +
         '<line x1="55" y1="45" x2="145" y2="45"/>' +
         '<path d="M75,55 h50 v25 h-30 l-8,10 v-10 h-12 z"/>'
+      ),
+      svg(
+        '<circle cx="100" cy="35" r="20"/>' +
+        '<line x1="85" y1="25" x2="115" y2="45"/><line x1="115" y1="25" x2="85" y2="45"/>' +
+        '<rect x="92" y="55" width="16" height="50" rx="6"/>'
+      ),
+      svg(
+        '<rect x="55" y="35" width="90" height="60" rx="6"/>' +
+        '<rect x="65" y="45" width="45" height="30" rx="2"/>' +
+        '<rect x="65" y="82" width="12" height="6"/><rect x="82" y="82" width="12" height="6"/><rect x="99" y="82" width="12" height="6"/>' +
+        '<line x1="145" y1="50" x2="165" y2="50"/><line x1="165" y1="50" x2="165" y2="40"/><line x1="165" y1="50" x2="175" y2="60"/>'
+      ),
+      svg(
+        '<path d="M100,20 Q140,20 140,60 Q140,105 100,105 Q60,105 60,60 Q60,20 100,20 Z"/>' +
+        '<path d="M75,50 Q80,42 90,48"/><path d="M110,48 Q120,42 125,50"/>' +
+        '<circle cx="82" cy="60" r="6"/><circle cx="118" cy="60" r="6"/>' +
+        '<path d="M70,80 Q100,95 130,80"/>' +
+        '<path d="M75,75 Q65,80 68,88"/><path d="M125,75 Q135,80 132,88"/>'
+      ),
+      svg(
+        '<rect x="55" y="15" width="90" height="95" rx="4"/>' +
+        '<rect x="63" y="25" width="45" height="55"/>' +
+        '<line x1="63" y1="43" x2="108" y2="43"/><line x1="63" y1="61" x2="108" y2="61"/>' +
+        '<circle cx="120" cy="35" r="3"/><circle cx="120" cy="47" r="3"/><circle cx="120" cy="59" r="3"/>' +
+        '<rect x="63" y="90" width="30" height="10"/>'
+      ),
+      svg(
+        '<rect x="35" y="35" width="130" height="55" rx="6"/>' +
+        '<circle cx="75" cy="62" r="16"/><circle cx="125" cy="62" r="16"/>' +
+        '<circle cx="75" cy="62" r="4"/><circle cx="125" cy="62" r="4"/>' +
+        '<rect x="55" y="42" width="90" height="10"/>' +
+        '<circle cx="45" cy="45" r="2" fill="currentColor" stroke="none"/><circle cx="155" cy="45" r="2" fill="currentColor" stroke="none"/><circle cx="45" cy="80" r="2" fill="currentColor" stroke="none"/><circle cx="155" cy="80" r="2" fill="currentColor" stroke="none"/>'
+      ),
+      svg(
+        '<rect x="45" y="45" width="110" height="35" rx="4"/>' +
+        '<rect x="60" y="38" width="50" height="10"/>' +
+        '<line x1="120" y1="55" x2="145" y2="55"/><line x1="120" y1="62" x2="145" y2="62"/><line x1="120" y1="69" x2="145" y2="69"/>' +
+        '<path d="M45,70 Q30,80 30,95"/><rect x="15" y="92" width="24" height="16" rx="3"/>'
+      ),
+      svg(
+        '<rect x="90" y="16" width="20" height="74"/>' +
+        '<path d="M100,16 q10,-6 0,-12"/>' +
+        '<path d="M50,90 L100,70 L150,90 Z"/><rect x="55" y="90" width="90" height="15"/>' +
+        '<line x1="90" y1="90" x2="90" y2="105"/><line x1="110" y1="90" x2="110" y2="105"/>'
+      ),
+      svg(
+        '<path d="M85,40 h30 v10 l8,8 v50 h-46 v-50 l8,-8 z"/>' +
+        '<rect x="88" y="32" width="24" height="8" rx="2"/>' +
+        '<line x1="70" y1="80" x2="130" y2="80"/>'
+      ),
+      svg(
+        '<path d="M65,45 L135,45 L125,100 L75,100 Z"/>' +
+        '<path d="M65,45 Q100,25 135,45"/>' +
+        '<path d="M90,30 q5,-8 0,-16"/><path d="M110,30 q5,-8 0,-16"/>' +
+        '<line x1="70" y1="65" x2="130" y2="65"/>'
+      ),
+      svg(
+        '<path d="M100,15 Q112,15 110,30 Q120,45 112,60 Q120,75 108,105 H92 Q80,75 88,60 Q80,45 90,30 Q88,15 100,15 Z"/>' +
+        '<line x1="88" y1="40" x2="112" y2="40"/><line x1="86" y1="55" x2="114" y2="55"/>'
       )
     ],
     heisei: [
@@ -698,6 +884,62 @@
       ),
       svg(
         '<text x="100" y="88" font-size="90" text-anchor="middle" font-family="Georgia, serif" fill="currentColor" stroke="none">@</text>'
+      ),
+      svg(
+        '<rect x="35" y="25" width="130" height="70" rx="4"/>' +
+        '<path d="M85,95 L75,110 H125 L115,95 Z"/>' +
+        '<circle cx="100" cy="30" r="2" fill="currentColor" stroke="none"/>'
+      ),
+      svg(
+        '<rect x="65" y="20" width="70" height="95" rx="8"/>' +
+        '<rect x="75" y="30" width="50" height="40" rx="2"/>' +
+        '<line x1="82" y1="90" x2="82" y2="102"/><line x1="76" y1="96" x2="88" y2="96"/>' +
+        '<circle cx="115" cy="90" r="5"/><circle cx="125" cy="98" r="5"/>'
+      ),
+      svg(
+        '<rect x="55" y="15" width="90" height="95" rx="4"/>' +
+        '<rect x="65" y="25" width="70" height="35" rx="2"/>' +
+        '<rect x="65" y="68" width="35" height="8"/>' +
+        '<circle cx="115" cy="70" r="2.5" fill="currentColor" stroke="none"/><circle cx="125" cy="70" r="2.5" fill="currentColor" stroke="none"/><circle cx="115" cy="78" r="2.5" fill="currentColor" stroke="none"/><circle cx="125" cy="78" r="2.5" fill="currentColor" stroke="none"/>' +
+        '<rect x="65" y="90" width="60" height="8"/>'
+      ),
+      svg(
+        '<path d="M90,15 h20 v12 l10,10 v70 h-40 v-70 l10,-10 z"/>' +
+        '<rect x="93" y="8" width="14" height="8" rx="2"/>' +
+        '<line x1="70" y1="50" x2="130" y2="50"/><line x1="70" y1="70" x2="130" y2="70"/><line x1="70" y1="82" x2="130" y2="82"/>'
+      ),
+      svg(
+        '<rect x="75" y="25" width="50" height="75" rx="8"/>' +
+        '<rect x="83" y="33" width="34" height="24" rx="2"/>' +
+        '<circle cx="125" cy="30" r="2" fill="currentColor" stroke="none"/>' +
+        '<path d="M125,30 Q150,40 145,65"/><circle cx="145" cy="70" r="7"/>'
+      ),
+      svg(
+        '<rect x="70" y="10" width="60" height="100" rx="4"/>' +
+        '<line x1="70" y1="45" x2="130" y2="45"/><line x1="70" y1="78" x2="130" y2="78"/>' +
+        '<path d="M78,20 l2,5 l5,1 l-4,4 l1,5 l-4,-3 l-4,3 l1,-5 l-4,-4 l5,-1 z"/>'
+      ),
+      svg(
+        '<path d="M75,15 h30 v50 q25,10 20,35 q-5,15 -25,10 q-25,-5 -25,-30 z"/>' +
+        '<line x1="75" y1="30" x2="105" y2="30"/><line x1="75" y1="45" x2="105" y2="45"/><line x1="75" y1="60" x2="105" y2="60"/>'
+      ),
+      svg(
+        '<rect x="80" y="25" width="40" height="75" rx="6"/>' +
+        '<ellipse cx="100" cy="25" rx="20" ry="5"/>' +
+        '<circle cx="100" cy="22" r="3"/>' +
+        '<line x1="80" y1="60" x2="120" y2="60"/><line x1="80" y1="70" x2="120" y2="70"/>'
+      ),
+      svg(
+        '<rect x="55" y="30" width="90" height="70" rx="8"/>' +
+        '<circle cx="100" cy="65" r="28"/><circle cx="100" cy="65" r="7"/>' +
+        '<line x1="55" y1="35" x2="145" y2="35"/>' +
+        '<rect x="65" y="88" width="12" height="6"/><rect x="82" y="88" width="12" height="6"/><rect x="99" y="88" width="12" height="6"/>'
+      ),
+      svg(
+        '<rect x="55" y="20" width="90" height="90" rx="8"/>' +
+        '<rect x="80" y="20" width="40" height="18"/>' +
+        '<circle cx="100" cy="65" r="18"/><circle cx="100" cy="65" r="5"/>' +
+        '<rect x="120" y="95" width="10" height="8"/>'
       )
     ],
     reiwa: [
@@ -758,6 +1000,57 @@
         '<line x1="100" y1="30" x2="100" y2="15"/><circle cx="100" cy="10" r="4"/>' +
         '<circle cx="82" cy="58" r="6" fill="currentColor" stroke="none"/><circle cx="118" cy="58" r="6" fill="currentColor" stroke="none"/>' +
         '<line x1="82" y1="78" x2="118" y2="78"/>'
+      ),
+      svg(
+        '<path d="M100,30 a35,35 0 1,1 -35,35"/><path d="M100,40 a25,25 0 1,1 -25,25"/><path d="M100,50 a15,15 0 1,1 -15,15"/>' +
+        '<path d="M55,30 v-10 h10"/><path d="M145,30 v-10 h-10"/><path d="M55,90 v10 h10"/><path d="M145,90 v10 h-10"/>'
+      ),
+      svg(
+        '<line x1="40" y1="95" x2="90" y2="95"/>' +
+        '<circle cx="45" cy="100" r="8"/><circle cx="130" cy="100" r="8"/>' +
+        '<line x1="130" y1="95" x2="130" y2="35"/><line x1="115" y1="35" x2="145" y2="35"/>' +
+        '<line x1="90" y1="95" x2="130" y2="60"/>'
+      ),
+      svg(
+        '<rect x="55" y="45" width="90" height="55" rx="4"/>' +
+        '<line x1="55" y1="45" x2="145" y2="100"/><line x1="145" y1="45" x2="55" y2="100"/>' +
+        '<rect x="90" y="65" width="20" height="14" rx="2"/>'
+      ),
+      svg(
+        '<rect x="60" y="55" width="80" height="45" rx="12"/>' +
+        '<circle cx="85" cy="77" r="12"/><circle cx="115" cy="77" r="12"/>' +
+        '<path d="M60,55 Q100,25 140,55"/>'
+      ),
+      svg(
+        '<rect x="55" y="40" width="90" height="45" rx="20"/>' +
+        '<circle cx="80" cy="62" r="14"/><circle cx="120" cy="62" r="14"/>' +
+        '<path d="M55,50 Q35,60 40,80"/><path d="M145,50 Q165,60 160,80"/>'
+      ),
+      svg(
+        '<rect x="45" y="35" width="110" height="60"/>' +
+        '<line x1="45" y1="55" x2="155" y2="55"/><line x1="45" y1="75" x2="155" y2="75"/><line x1="82" y1="35" x2="82" y2="95"/><line x1="118" y1="35" x2="118" y2="95"/>' +
+        '<line x1="70" y1="95" x2="60" y2="110"/><line x1="130" y1="95" x2="140" y2="110"/>'
+      ),
+      svg(
+        '<path d="M100,20 L60,35 V95 L100,110 Z"/><path d="M100,20 L140,35 V95 L100,110 Z"/>' +
+        '<line x1="100" y1="20" x2="100" y2="110"/>' +
+        '<circle cx="128" cy="45" r="2.5" fill="currentColor" stroke="none"/>'
+      ),
+      svg(
+        '<circle cx="100" cy="60" r="45"/>' +
+        '<path d="M88,40 L88,80 L120,60 Z"/>'
+      ),
+      svg(
+        '<rect x="72" y="35" width="56" height="50" rx="12"/>' +
+        '<path d="M85,35 V15 Q100,10 115,15 V35"/><path d="M85,85 V105 Q100,110 115,105 V85"/>' +
+        '<rect x="128" y="52" width="8" height="14" rx="2"/>'
+      ),
+      svg(
+        '<circle cx="100" cy="62" r="45"/><circle cx="100" cy="62" r="32"/>' +
+        '<line x1="132" y1="62" x2="145" y2="62"/><line x1="122.6" y1="84.6" x2="131.8" y2="93.8"/>' +
+        '<line x1="100" y1="94" x2="100" y2="107"/><line x1="77.4" y1="84.6" x2="68.2" y2="93.8"/>' +
+        '<line x1="68" y1="62" x2="55" y2="62"/><line x1="77.4" y1="39.4" x2="68.2" y2="30.2"/>' +
+        '<line x1="100" y1="30" x2="100" y2="17"/><line x1="122.6" y1="39.4" x2="131.8" y2="30.2"/>'
       )
     ]
   };
@@ -773,7 +1066,17 @@
       { jp: "懐中時計 — 洋装とともに広まった時間感覚", en: "Fig. 07 — The Pocket Watch" },
       { jp: "洋学 — 文明開化と学問の広がり", en: "Fig. 08 — Western Learning" },
       { jp: "蒸気船 — 開かれた港と海運", en: "Fig. 09 — The Steamship" },
-      { jp: "製糸業 — 近代化を支えた輸出産業", en: "Fig. 10 — The Silk Industry" }
+      { jp: "製糸業 — 近代化を支えた輸出産業", en: "Fig. 10 — The Silk Industry" },
+      { jp: "洋服 — 変わりゆく男性の装い", en: "Fig. 11 — The Western Suit" },
+      { jp: "廃刀令 — 帯刀の時代の終わり", en: "Fig. 12 — The Sword Abolition Edict" },
+      { jp: "菊花紋章 — 近代国家の象徴", en: "Fig. 13 — The Chrysanthemum Crest" },
+      { jp: "新聞 — 広がる情報と言論", en: "Fig. 14 — The Newspaper" },
+      { jp: "洋風建築の銀行 — 近代金融の始まり", en: "Fig. 15 — The Western-Style Bank" },
+      { jp: "郵便ポスト — 全国に広がった郵便網", en: "Fig. 16 — The Postbox" },
+      { jp: "学制 — 近代教育の始まり", en: "Fig. 17 — The School Bell" },
+      { jp: "電話 — 声を届けた新しい発明", en: "Fig. 18 — The Candlestick Telephone" },
+      { jp: "シルクハット — 洋装紳士の装い", en: "Fig. 19 — The Top Hat" },
+      { jp: "望遠鏡 — 輸入された西洋科学", en: "Fig. 20 — The Telescope" }
     ],
     taisho: [
       { jp: "大正ロマン — モボ・モガの時代", en: "Fig. 01 — Taisho Romanticism" },
@@ -785,7 +1088,17 @@
       { jp: "活動写真 — 映画館に集う人々", en: "Fig. 07 — The Movie Reel" },
       { jp: "ラジオ — 放送の時代の始まり", en: "Fig. 08 — The Radio" },
       { jp: "野球 — 学生たちに広がった熱狂", en: "Fig. 09 — Baseball Fever" },
-      { jp: "万年筆 — 大正デモクラシーの言葉", en: "Fig. 10 — The Fountain Pen" }
+      { jp: "万年筆 — 大正デモクラシーの言葉", en: "Fig. 10 — The Fountain Pen" },
+      { jp: "百貨店 — 都市に広がった買い物文化", en: "Fig. 11 — The Department Store" },
+      { jp: "電灯 — 家庭に灯った明かり", en: "Fig. 12 — The Electric Light" },
+      { jp: "矢絣文様 — モダンガールの着物柄", en: "Fig. 13 — The Arrow-Feather Pattern" },
+      { jp: "凌雲閣 — 浅草にそびえた高層建築", en: "Fig. 14 — The Ryounkaku Tower" },
+      { jp: "自動車 — 走り始めたモータリゼーション", en: "Fig. 15 — The Automobile" },
+      { jp: "エレベーター — 高層化する都市の建物", en: "Fig. 16 — The Elevator" },
+      { jp: "ミシン — 広がる洋裁文化", en: "Fig. 17 — The Sewing Machine" },
+      { jp: "マッチ — 暮らしを支えた輸出産業", en: "Fig. 18 — The Matchbox" },
+      { jp: "ピアノ — 洋楽が響いた家庭", en: "Fig. 19 — The Piano" },
+      { jp: "扇風機 — 家庭に届いた電化製品", en: "Fig. 20 — The Electric Fan" }
     ],
     showa: [
       { jp: "東京タワー — 高度経済成長", en: "Fig. 01 — Postwar Growth" },
@@ -797,7 +1110,17 @@
       { jp: "電気釜 — 家庭に広がった三種の神器", en: "Fig. 07 — The Rice Cooker" },
       { jp: "冷蔵庫 — 変わりゆく暮らしの風景", en: "Fig. 08 — The Refrigerator" },
       { jp: "ビデオテープ — 家庭で楽しむ映像", en: "Fig. 09 — The VHS Tape" },
-      { jp: "漫画雑誌 — 子どもたちを魅了した物語", en: "Fig. 10 — The Manga Magazine" }
+      { jp: "漫画雑誌 — 子どもたちを魅了した物語", en: "Fig. 10 — The Manga Magazine" },
+      { jp: "カラオケ — 庶民に広がった娯楽", en: "Fig. 11 — Karaoke" },
+      { jp: "ウォークマン — 音楽を持ち歩く時代", en: "Fig. 12 — The Walkman" },
+      { jp: "だるま — 願いを込めた縁起物", en: "Fig. 13 — The Daruma Doll" },
+      { jp: "自動販売機 — 街角に広がった手軽さ", en: "Fig. 14 — The Vending Machine" },
+      { jp: "カセットテープ — 音楽を録り、聴いた時代", en: "Fig. 15 — The Cassette Tape" },
+      { jp: "ファミコン — お茶の間に広がったゲーム文化", en: "Fig. 16 — The Famicom" },
+      { jp: "銭湯 — 近所づきあいの湯けむり", en: "Fig. 17 — The Neighborhood Bathhouse" },
+      { jp: "牛乳瓶 — 給食の思い出", en: "Fig. 18 — The Milk Bottle" },
+      { jp: "カップ麺 — 手軽さが変えた食卓", en: "Fig. 19 — Instant Cup Noodles" },
+      { jp: "ボウリング — 一世を風靡したブーム", en: "Fig. 20 — The Bowling Boom" }
     ],
     heisei: [
       { jp: "携帯電話 — ケータイ文化", en: "Fig. 01 — Mobile Culture" },
@@ -809,7 +1132,17 @@
       { jp: "ポケベル — ポケットの中の通信手段", en: "Fig. 07 — The Pager" },
       { jp: "コンビニおにぎり — 24時間の暮らし", en: "Fig. 08 — The Convenience Store Onigiri" },
       { jp: "たまごっち — 平成を席巻した育成ゲーム", en: "Fig. 09 — Tamagotchi" },
-      { jp: "@ — インターネットの夜明け", en: "Fig. 10 — The Dawn of the Internet" }
+      { jp: "@ — インターネットの夜明け", en: "Fig. 10 — The Dawn of the Internet" },
+      { jp: "薄型テレビ — 変わりゆくお茶の間", en: "Fig. 11 — The Flat-Screen TV" },
+      { jp: "携帯ゲーム機 — どこでも遊べる時代", en: "Fig. 12 — The Handheld Game Console" },
+      { jp: "ATM — 変わる銀行との付き合い方", en: "Fig. 13 — The ATM" },
+      { jp: "ペットボトル — 広がった手軽な飲料", en: "Fig. 14 — The PET Bottle" },
+      { jp: "携帯ストラップ — 自分らしさを飾る小物", en: "Fig. 15 — The Phone Charm" },
+      { jp: "プリクラ — 友達との思い出を残す文化", en: "Fig. 16 — Print Club Photos" },
+      { jp: "ルーズソックス — 女子高生ファッション", en: "Fig. 17 — Loose Socks" },
+      { jp: "缶コーヒー — 忙しい日常のひと休み", en: "Fig. 18 — Canned Coffee" },
+      { jp: "ポータブルCDプレーヤー — 音楽を持ち歩く新習慣", en: "Fig. 19 — The Portable CD Player" },
+      { jp: "MD — ミニディスクが記録した音楽", en: "Fig. 20 — The MiniDisc" }
     ],
     reiwa: [
       { jp: "梅花 — 万葉集に由来する元号", en: "Fig. 01 — Plum Blossoms" },
@@ -821,7 +1154,17 @@
       { jp: "ドローン — 空から広がる新しい視点", en: "Fig. 07 — The Drone" },
       { jp: "オンライン会議 — 新しい働き方", en: "Fig. 08 — The Video Call" },
       { jp: "エコバッグ — レジ袋有料化の時代", en: "Fig. 09 — The Eco Bag" },
-      { jp: "AI — 生成AIが変える日常", en: "Fig. 10 — The Rise of AI" }
+      { jp: "AI — 生成AIが変える日常", en: "Fig. 10 — The Rise of AI" },
+      { jp: "生体認証 — パスワードのいらない時代", en: "Fig. 11 — Biometric Authentication" },
+      { jp: "電動キックボード — 新しい近距離移動", en: "Fig. 12 — The Electric Scooter" },
+      { jp: "置き配 — 変わる受け取りのかたち", en: "Fig. 13 — Contactless Delivery" },
+      { jp: "ワイヤレスイヤホン — コードのない音楽体験", en: "Fig. 14 — Wireless Earbuds" },
+      { jp: "VRゴーグル — もうひとつの現実", en: "Fig. 15 — The VR Headset" },
+      { jp: "太陽光パネル — 広がる再生可能エネルギー", en: "Fig. 16 — The Solar Panel" },
+      { jp: "折りたたみスマホ — 進化するデバイスの形", en: "Fig. 17 — The Foldable Phone" },
+      { jp: "動画配信 — いつでもどこでも楽しむ映像", en: "Fig. 18 — Video Streaming" },
+      { jp: "スマートウォッチ — 手首の上のデジタル生活", en: "Fig. 19 — The Smartwatch" },
+      { jp: "大阪・関西万博 — 令和に架かる大屋根リング", en: "Fig. 20 — The Osaka Expo Grand Ring" }
     ]
   };
 
